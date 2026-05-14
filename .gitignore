@@ -1,0 +1,66 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environment
+venv/
+env/
+ENV/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# VS Code
+.vscode/
+
+# PyCharm
+.idea/
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Environment variables
+.env
+
+# Build files
+build/
+dist/
+*.egg-info/
+
+# TensorFlow / ML artifacts
+*.h5
+*.keras
+*.ckpt
+checkpoints/
+
+# Dataset files
+data/
+datasets/
+
+# Audio files
+*.wav
+*.mp3
+*.flac
+
+# NumPy saved arrays
+*.npy
+
+# Model outputs
+models/
+outputs/
+results/
+
+# Gradio temp files
+gradio_cached_examples/
+
+# Matplotlib cache
+.matplotlib/
+
+# Temporary files
+tmp/
+temp/
