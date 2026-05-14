@@ -1,102 +1,175 @@
-# Speech Emotion Recognition (SER)
-### AIML Placement Project — CNN + BiLSTM on RAVDESS
+# 🎙️ Speech Emotion Recognition using CNN + BiLSTM
 
-Detects 8 emotions from speech audio using MFCC feature extraction and a CNN + BiLSTM deep learning model. Includes a live Gradio demo with real-time microphone input.
+An advanced AIML project that detects human emotions from speech audio using Deep Learning and Audio Signal Processing techniques.
 
----
+This system analyzes voice recordings and predicts emotions such as:
 
-## Emotions Detected
-`neutral` · `calm` · `happy` · `sad` · `angry` · `fearful` · `disgust` · `surprised`
+- 😐 Neutral
+- 😌 Calm
+- 😄 Happy
+- 😢 Sad
+- 😡 Angry
+- 😨 Fearful
+- 🤢 Disgust
+- 😲 Surprised
 
-## Architecture
-```
-Audio (.wav)
-  → librosa (MFCC × 40 + MFCC-std × 40 + Chroma × 12 + Mel × 128)
-  → 220-dim feature vector
-  → StandardScaler
-  → Reshape (220, 1)
-  → Conv1D (64) → BatchNorm → MaxPool → Dropout
-  → Conv1D (128) → BatchNorm → MaxPool → Dropout
-  → Conv1D (256) → BatchNorm → MaxPool → Dropout
-  → BiLSTM (128) → BiLSTM (64)
-  → Dense (128) → Softmax (8 classes)
-```
+The project includes:
 
-## Results (RAVDESS test set)
-| Model         | Test Accuracy |
-|---------------|--------------|
-| MLP Baseline  | ~65%         |
-| CNN + BiLSTM  | ~85%         |
+- Real-time microphone input
+- Audio upload support
+- CNN + BiLSTM deep learning architecture
+- MFCC + Chroma + Mel-Spectrogram features
+- Interactive Gradio web interface
+- Emotion probability visualization
+- Waveform and spectrogram analysis
 
 ---
 
-## Quick Start (VS Code)
+# 🚀 Demo Output
 
-### 1. Clone / open the project
-```bash
-cd speech_emotion_recognition
-```
+## Emotion Prediction Interface
 
-### 2. Create virtual environment
-```bash
-python -m venv venv
+<img width="731" height="320" alt="Screenshot 2026-05-14 223536" src="https://github.com/user-attachments/assets/a36fa805-57e3-4b7d-a86e-7641fd220817" />
 
-# Windows:
-venv\Scripts\activate
-
-# Mac/Linux:
-source venv/bin/activate
-```
-
-### 3. Install dependencies
-```bash
-pip install -r requirements.txt
-```
-
-### 4. Download the dataset
-```bash
-python step1_download_data.py
-```
-Follow the printed instructions to download RAVDESS from Zenodo.
-
-### 5. Extract features
-```bash
-python step2_extract_features.py
-```
-Extracts MFCC + Chroma + Mel features with 5× data augmentation.
-Takes ~5 minutes. Saves to `data/features/`.
-
-### 6. Train the model
-```bash
-python step3_train_model.py
-```
-Trains MLP baseline + CNN+BiLSTM. Saves best model to `models/`.
-Plots saved to `plots/`. Takes ~20–30 min on CPU, ~5 min on GPU.
-
-### 7. Run the demo
-```bash
-python step4_gradio_demo.py
-```
-Opens at http://localhost:7860 — record mic or upload audio.
 
 ---
 
-## Project Structure
+# 📌 Features
+
+✅ Real-time Speech Emotion Recognition  
+✅ Deep Learning based CNN + BiLSTM model  
+✅ Audio feature engineering using Librosa  
+✅ Live microphone recording support  
+✅ Audio upload support (`.wav`, `.mp3`, `.ogg`)  
+✅ Emotion confidence visualization  
+✅ Waveform and Mel Spectrogram plotting  
+✅ Data augmentation for better generalization  
+✅ Clean and modern Gradio UI
+
+---
+
+# 🧠 Model Architecture
+
+```text
+Audio Input
+   ↓
+Feature Extraction
+(MFCC + Chroma + Mel Spectrogram)
+   ↓
+Feature Vector (220 dimensions)
+   ↓
+Conv1D Layers
+   ↓
+Bidirectional LSTM Layers
+   ↓
+Dense Layers
+   ↓
+Softmax Output
+   ↓
+Emotion Prediction
 ```
+
+---
+
+# 🛠️ Technologies Used
+
+| Category | Technologies |
+|---|---|
+| Programming Language | Python |
+| Deep Learning | TensorFlow / Keras |
+| Audio Processing | Librosa |
+| Machine Learning | Scikit-learn |
+| Data Handling | NumPy, Pandas |
+| Visualization | Matplotlib, Seaborn |
+| UI Framework | Gradio |
+
+---
+
+# 📂 Project Structure
+
+```text
 speech_emotion_recognition/
-├── data/
-│   ├── ravdess/          ← Place RAVDESS dataset here
-│   └── features/         ← Auto-generated .npy files
-├── models/               ← Trained model + scaler
-├── plots/                ← Confusion matrix + training curves
+│
 ├── step1_download_data.py
 ├── step2_extract_features.py
 ├── step3_train_model.py
 ├── step4_gradio_demo.py
-└── requirements.txt
+│
+├── data/
+│   ├── ravdess/
+│   └── features/
+│
+├── models/
+│   ├── CNN_BiLSTM.h5
+│   └── scaler.pkl
+│
+├── plots/
+│
+├── screenshots/
+│   └── output.png
+│
+├── requirements.txt
+├── README.md
+└── .gitignore
 ```
 
-## Resume Bullet
-> Built an end-to-end speech emotion classifier on the RAVDESS dataset extracting 220-dim MFCC+Chroma+Mel features using librosa, with 5× data augmentation. Designed a CNN+BiLSTM architecture achieving **85% accuracy** across 8 emotion classes. Deployed an interactive Gradio app enabling real-time mic-based emotion prediction.
-# speech_emotion_recognition
-# speech_emotion_recognition
+---
+
+# 📊 Dataset
+
+## RAVDESS Dataset
+
+The project uses the **RAVDESS (Ryerson Audio-Visual Database of Emotional Speech and Song)** dataset.
+
+Dataset contains:
+- 24 professional actors
+- 8 emotions
+- 1440 speech recordings
+
+### Emotions
+
+| Emotion | Label |
+|---|---|
+| Neutral | 01 |
+| Calm | 02 |
+| Happy | 03 |
+| Sad | 04 |
+| Angry | 05 |
+| Fearful | 06 |
+| Disgust | 07 |
+| Surprised | 08 |
+
+
+
+
+# 🎯 Sample Results
+
+| Model | Accuracy |
+|---|---|
+| MLP Baseline | ~75% |
+| CNN + BiLSTM | ~85–90% |
+
+---
+
+# 🖼️ Visualizations
+
+The application provides:
+
+- Emotion probability graph
+- visualization
+- Mel spectrogram analysis
+
+---
+
+# 💡 Future Improvements
+
+- Real-time streaming emotion detection
+- Transformer-based architecture
+- Multilingual emotion recognition
+- Mobile deployment
+- Speech-to-text integration
+- Emotion-aware chatbot integration
+
+---
+
+-source and available for educational purposes.
